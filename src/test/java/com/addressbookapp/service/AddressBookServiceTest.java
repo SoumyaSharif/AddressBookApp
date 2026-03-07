@@ -23,7 +23,7 @@ class AddressBookServiceTest {
     void givenContactDetails_whenCreated_shouldHaveCorrectValues() {
 
         Contact contact = new Contact(
-                "Raj",
+                "Rudresh",
                 "Sharma",
                 "Street 1",
                 "Indore",
@@ -33,7 +33,7 @@ class AddressBookServiceTest {
                 "rudresh@gmail.com"
         );
 
-        assertEquals("Raj", contact.getFirstName());
+        assertEquals("Rudresh", contact.getFirstName());
         assertEquals("Indore", contact.getCity());
         assertEquals("MP", contact.getState());
     }
@@ -141,5 +141,38 @@ class AddressBookServiceTest {
         assertEquals(1, addressBookService.getContactList().size());
         assertEquals("Test",
                 addressBookService.getContactList().get(0).getFirstName());
+    }
+    
+    
+    // UC -4 TEST CASES
+    
+    @Test
+    void givenExistingContact_whenDeleted_shouldRemoveFromList() {
+
+        Contact contact = new Contact(
+                "Ravi",
+                "Kumar",
+                "Address",
+                "City",
+                "State",
+                "123456",
+                "9999999999",
+                "ravi@gmail.com"
+        );
+
+        addressBookService.addContact(contact);
+
+        boolean deleted = addressBookService.deleteContact("Ravi");
+
+        assertTrue(deleted);
+        assertEquals(0, addressBookService.getContactList().size());
+    }
+
+    @Test
+    void givenNonExistingContact_whenDeleteAttempted_shouldReturnFalse() {
+
+        boolean deleted = addressBookService.deleteContact("Unknown");
+
+        assertFalse(deleted);
     }
 }
