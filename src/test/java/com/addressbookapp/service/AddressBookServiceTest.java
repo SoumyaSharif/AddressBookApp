@@ -21,7 +21,7 @@ class AddressBookServiceTest {
     void testCreateContact() {
 
         Contact contact = new Contact(
-                "Rudresh",
+                "Raj",
                 "Sharma",
                 "ABC Street",
                 "Indore",
@@ -54,39 +54,9 @@ class AddressBookServiceTest {
 
         addressBookService.addContact(contact);
 
-        assertEquals(1, addressBookService.getAllContacts().size());
-        assertEquals("Aman", addressBookService.getAllContacts().get(0).getFirstName());
+        assertEquals(1, addressBookService.getContactList().size());
+        assertEquals("Aman", addressBookService.getContactList().get(0).getFirstName());
     }
 
-//    // ---------------- UC3 ----------------
-//
-//    @Test
-//    void testEditExistingContact() {
-//
-//        Contact contact = new Contact(
-//                "Ravi",
-//                "Kumar",
-//                "Old Address",
-//                "Delhi",
-//                "Delhi",
-//                "110001",
-//                "7777777777",
-//                "ravi@gmail.com"
-//        );
-//
-//        addressBook.addContact(contact);
-//
-//        boolean updated = addressBook.editContact("Ravi", "Mumbai");
-//
-//        assertTrue(updated);
-//        assertEquals("Mumbai", addressBook.getContactList().get(0).getCity());
-//    }
-//
-//    @Test
-//    void testEditNonExistingContact() {
-//
-//        boolean updated = addressBook.editContact("Unknown", "Pune");
-//
-//        assertFalse(updated);
-//    }
+   
 }

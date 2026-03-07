@@ -10,14 +10,14 @@ import org.springframework.stereotype.Service;
 @Service
 public class AddressBookService {
 
-    private final List<Contact> contacts = new ArrayList<>();
+    private final List<Contact> contactList = new ArrayList<>();
 
     public Contact addContact(Contact contact) {
-        contacts.add(contact);
+        contactList.add(contact);
         return contact;
     }
-
-    public List<Contact> getAllContacts() {
-        return Collections.unmodifiableList(contacts);
+    
+    public List<Contact> getContactList() {
+        return Collections.unmodifiableList(contactList);
     }
 }

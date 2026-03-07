@@ -24,7 +24,7 @@ public class AddressBookController {
 
     @GetMapping
     public List<Contact> getAllContacts() {
-        return addressBookService.getAllContacts();
+        return addressBookService.getContactList();
     }
 
     @PostMapping
